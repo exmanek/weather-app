@@ -1,3 +1,4 @@
+@charset "UTF-8";
 * {
   margin: 0;
   padding: 0;
@@ -5,27 +6,82 @@
 }
 
 body {
+  font-family: "Open Sans", sans-serif;
   position: relative;
   background-image: url("../img/scattered_clouds.jpg");
   text-align: center;
   color: white;
+  text-shadow: 0px 0px 10px #141414;
+  height: 200vh;
+  background-size: cover;
+  background-attachment: fixed;
 }
 
 header {
   padding: 20px;
-  padding-top: 100px;
+  padding-top: 50px;
   color: white;
   text-align: center;
 }
 
-main {
-  margin-top: 100px;
+main .todayWeather #currentTemp {
+  position: relative;
+  top: -10px;
+  font-weight: 100;
+  font-size: 80px;
+}
+main .todayWeather #currentTemp::after {
+  content: "°";
+  position: absolute;
+}
+main .todayWeather #currentCity {
+  font-weight: 400;
+  font-size: 32px;
+}
+main .todayWeather #weatherDesc {
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.95);
+  font-size: 22px;
+  position: relative;
+  top: -20px;
+}
+main .todayWeather #weatherSecondDesc {
+  position: relative;
+  top: -20px;
+  font-size: 18px;
 }
 
 .window {
-  width: 500px;
-  border-radius: 20px;
-  margin: 20px auto;
-  padding: 20px;
-  background-color: rgba(0, 0, 0, 0.4);
+  min-width: 300px;
+  display: table;
+  margin: 10px auto;
+  border-radius: 18px;
+  padding: 20px 20px;
+  background-color: rgba(45, 48, 71, 0.2);
+  -webkit-backdrop-filter: blur(20px);
+          backdrop-filter: blur(20px);
+}
+.window h2 {
+  font-weight: lighter;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1.1px;
+  color: rgb(232, 235, 247);
+  position: relative;
+  top: -10px;
+  text-align: left;
+}
+.window hr {
+  border: none;
+  border-top: 1px solid rgb(124, 125, 128);
+  margin: 2px;
+}
+
+.forecast p {
+  margin: 10px;
+}
+
+.windbox #windSpeed {
+  font-weight: bold;
+  font-size: 28px;
 }/*# sourceMappingURL=style.css.map */

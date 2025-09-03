@@ -6,10 +6,13 @@
     <title>Weather Online App</title>
     <!-- css -->
      <link rel="stylesheet" href="css/style.css">
+     <!-- font -->
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
 </head>
 <body>
     <header>
-        <h1>Pogoda 🌤</h1>
         <form id="selectCity">
             <input type="text" id="cityInput" placeholder="Wpisz miasto">
             <button type="submit">Sprawdź pogodę</button>
@@ -17,9 +20,13 @@
     </header>
 
     <main>
-        <div class="todayWeather window" id="todayWeather"></div>
+        <div class="todayWeather" id="todayWeather"></div>
         <div class="forecast window" id="forecast">
-            <h2>Prognoza 5 dniowa</h2>
+            <h2>Prognoza 5-dniowa</h2>
+            <hr>
+        </div>
+        <div class="windbox window" id="windbox">
+            <h2>Wiatr</h2>
         </div>
     </main>
     <script src="./app.js"></script>

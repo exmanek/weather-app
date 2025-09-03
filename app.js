@@ -4,6 +4,7 @@ const form = document.querySelector("#selectCity")
 const cityInput = document.querySelector("#cityInput")
 const todayWeather = document.querySelector("#todayWeather")
 const forecast = document.querySelector("#forecast")
+const windbox = document.querySelector("#windbox")
 
 async function showWeather(){
   const city = cityInput.value.trim()
@@ -20,15 +21,27 @@ async function showWeather(){
         }
 
         const data = await res.json()
+        let currentTemp = Math.round(data.main.temp)
+        let tempMax = Math.round(data.main.temp_max)
+        let tempMin = Math.round(data.main.temp_min)
+        let windSpeed = Math.round(data.wind.speed * 10)/10
+        let windGust = Math.round(data.wind.gust)
+
+        console.log(data)
 
         todayWeather.innerHTML = `
-        <img src="https://openweathermap.org/img/wn/${data.weather[0].icon}@2x.png">
-          <h2>${data.name}, ${data.sys.country}</h2>
-          <p>🌡️ Temperatura: ${data.main.temp}°C</p>
-          <p>☁️ ${data.weather[0].description}</p>
+          <p id="currentCity">${data.name}</p>
+          <p id="currentTemp">${currentTemp}</p>
+          <p id="weatherDesc">${data.weather[0].description}</p>
+          <p id="weatherSecondDesc">Od ${tempMin}° do ${tempMax}°</p>
         `;
+
+        windbox.innerHTML += `<p id="windSpeed">${windSpeed}</p>
+        <p>m/s</p>`;
     } catch (err) {
-        todayWeather.innerHTML = "<p>Wystąpił błąd!</p>"
+        todayWeather.innerHTML += "<p>Wystąpił błąd!</p>"
+        windbox.innerHTML += "<p>Wystąpił błąd!</p>"
+        console.log(err)
     }
     
 }
@@ -67,12 +80,21 @@ async function showForecast(city){
     console.log(dailyWeather);
     
     for(let i = 0; i<5; i++){
-      forecast.innerHTML += `<p>${dailyWeather[i].dt_txt} - ${(dailyWeather[i].main.temp - 273.15).toFixed(2)}°C</p>`
+      forecast.innerHTML += `<p>${dailyWeather[i].dt_txt} - ${(Math.round(dailyWeather[i].main.temp - 273.15))}°</p><hr>`
     }
   }
 
   catch (err) {
     forecast.innerHTML = "<p>Wystąpił błąd!</p>"
+  }
+}
+
+function setBackground() {
+  const time = new Date();
+  const hour = time.getHours();
+
+  if(hour <= 6 && hour >= 22) {
+    document.body.style.backgroundImage = `url("../img/night.jpg");`
   }
 }
 
@@ -82,3 +104,5 @@ form.addEventListener("submit", async function(e){
     showWeather(city)
     showForecast(city)
 })
+
+setBackground()
