@@ -92,9 +92,25 @@ main {
     }
 }
 
-.windbox {
+.windSection {
     #windSpeed {
         font-weight: bold;
         font-size: 28px;
     }
 }
+
+.selectCity{
+    #cityInput, &__btn{
+        text-align: center;
+        padding: 8px 16px;
+        border: none;
+        border-radius: 8px;
+        color: white;
+        background-color: rgba($color: #58586c, $alpha: 0.5);
+        backdrop-filter: blur(20px);
+    }
+
+}
+
+
+

@@ -81,7 +81,18 @@ main .todayWeather #weatherSecondDesc {
   margin: 10px;
 }
 
-.windbox #windSpeed {
+.windSection #windSpeed {
   font-weight: bold;
   font-size: 28px;
+}
+
+.selectCity #cityInput, .selectCity__btn {
+  text-align: center;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  background-color: rgba(88, 88, 108, 0.5);
+  -webkit-backdrop-filter: blur(20px);
+          backdrop-filter: blur(20px);
 }/*# sourceMappingURL=style.css.map */
