@@ -22,16 +22,20 @@
     </header>
 
     <main>
-        <div class="todayWeather" id="todayWeather">
+        <div class="currentWeather" id="currentWeather">
         </div>
         <div class="forecast window" id="forecast">
-            <h2>Prognoza 5-dniowa</h2>
+            <h2>Prognoza 7-dniowa</h2>
             <hr>
             <div class="forecastData" id="forecastData"></div>
         </div>
-        <div class="windSection window" id="windSection">
+        <div class="windSection window halfWindow" id="windSection">
             <h2>Wiatr</h2>
-            <div class="windSectionData" id="windSectionData"></div>
+            <div class="windSectionData windowData" id="windSectionData"></div>
+        </div>
+        <div class="pressureSection window halfWindow" id="pressureSection">
+            <h2>Ciśnienie</h2>
+            <div class="pressureSectionData windowData" id="pressureSectionData"></div>
         </div>
     </main>
     <script type="module" src="./js/app.js"></script>

@@ -12,7 +12,6 @@ body {
   text-align: center;
   color: white;
   text-shadow: 0px 0px 10px #141414;
-  height: 200vh;
   background-size: cover;
   background-attachment: fixed;
 }
@@ -24,28 +23,28 @@ header {
   text-align: center;
 }
 
-main .todayWeather #currentTemp {
+main .currentWeather #currentTemp {
   position: relative;
   top: -10px;
   font-weight: 100;
   font-size: 80px;
 }
-main .todayWeather #currentTemp::after {
+main .currentWeather #currentTemp::after {
   content: "°";
   position: absolute;
 }
-main .todayWeather #currentCity {
+main .currentWeather #currentCity {
   font-weight: 400;
   font-size: 32px;
 }
-main .todayWeather #weatherDesc {
+main .currentWeather #weatherDesc {
   font-weight: 400;
   color: rgba(255, 255, 255, 0.95);
   font-size: 22px;
   position: relative;
   top: -20px;
 }
-main .todayWeather #weatherSecondDesc {
+main .currentWeather #weatherSecondDesc {
   position: relative;
   top: -20px;
   font-size: 18px;
@@ -77,11 +76,38 @@ main .todayWeather #weatherSecondDesc {
   margin: 2px;
 }
 
-.forecast p {
-  margin: 10px;
+.halfWindow {
+  min-width: 140px;
+  min-height: 140px;
+  display: inline-block;
+  margin: 5px;
+}
+.halfWindow .windowData {
+  position: relative;
+  top: 12px;
 }
 
-.windSection #windSpeed {
+.forecast .forecastItem {
+  display: flex;
+  gap: 10px;
+  margin: 10px;
+}
+.forecast .forecastItem .forecastTemp {
+  margin-left: auto;
+  text-align: right;
+}
+.forecast .forecastItem img {
+  position: relative;
+  width: 24px;
+  height: 24px;
+}
+.forecast p {
+  -moz-text-align-last: left;
+       text-align-last: left;
+  margin: 0px;
+}
+
+#windSpeed, #pressureValue {
   font-weight: bold;
   font-size: 28px;
 }
