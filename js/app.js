@@ -1,6 +1,5 @@
 import weatherCodes from "./weatherCodes.js";
-
-// const API_KEY = "8798c8788cea690c6fe633ab57ff68ab"
+import { createStars, removeStars, createClouds, removeClouds} from "./weatherAnimations.js";
 
 const form = document.querySelector("#selectCity")
 const cityInput = document.querySelector("#cityInput")
@@ -8,26 +7,24 @@ const currentWeather = document.querySelector("#currentWeather")
 const forecastData = document.querySelector("#forecastData")
 const windSectionData = document.querySelector("#windSectionData")
 const pressureSectionData = document.querySelector("#pressureSectionData")
+const humiditySectionData = document.querySelector("#humiditySectionData")
+const precipitationSectionData = document.querySelector("#precipitationSectionData")
+
 // Get current location
 
 async function getCurrentLocation() {
-  return new Promise((resolve, reject) => {
-    if (!navigator.geolocation) {
-      reject(new Error("Geolokalizacja nie jest wspierana przez tę przeglądarkę."));
-    }
-
-    navigator.geolocation.getCurrentPosition(
-      (pos) => {
-        const lat = pos.coords.latitude;
-        const lon = pos.coords.longitude;
-        resolve({ lat, lon });
-      },
-      (err) => {
-        reject(new Error("Nie udało się pobrać lokalizacji: " + err.message));
-      }
-    );
-  });
+  try {
+    const res = await fetch("https://ipapi.co/json/");
+    const data = await res.json();
+    console.log(data)
+    // dokładność ~1-2 km
+    return { lat: data.latitude, lon: data.longitude };
+  } catch (err) {
+    console.log("Nie udało się pobrać lokalizacji po IP:", err);
+    return null;
+  }
 }
+
 
 
 // Get city location
@@ -64,7 +61,7 @@ async function getCityName(lat, lon) {
 // fetch weather api
 async function fetchWeatherData(lat, lon){
   try {
-    const apiUrl = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true&daily=temperature_2m_max,temperature_2m_min,weathercode&hourly=temperature_2m,windspeed_2m,pressure_msl&timezone=auto`
+    const apiUrl = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true&daily=temperature_2m_max,temperature_2m_min,weathercode,sunrise,sunset&hourly=temperature_2m,windspeed_2m,pressure_msl,relative_humidity_2m,precipitation&timezone=auto`
     const res = await fetch(apiUrl)
     const data = await res.json()
     return data
@@ -82,19 +79,27 @@ async function showWeather(cityName, data){
   let currentTemp = Math.round(data.current_weather.temperature)
   let tempMin = Math.round(data.daily.temperature_2m_min[0])
   let tempMax = Math.round(data.daily.temperature_2m_max[0])
-  let windSpeed = (data.current_weather.windspeed / 3.6).toFixed(1)
-  let weatherDesc = weatherCodes[data.current_weather.weathercode] || "Brak danych"
-
+  let weatherCode = data.current_weather.weathercode
+  let weatherDesc = weatherCodes[weatherCode] || "Brak danych"
+  
   //pressure
   let now = new Date();
   let nowISO = now.toISOString().slice(0, 13); // np. "2025-09-11T20"
-
   let index = data.hourly.time.findIndex(t => t.startsWith(nowISO));
-
+  if (index === -1) {
+    index = 0; // fallback: pierwsza godzina
+  }
   let pressure = Math.round(data.hourly.pressure_msl[index]);
-
-
   
+  //wind
+  let windSpeed = (data.current_weather.windspeed / 3.6).toFixed(1)
+
+  //humidity
+  let humidity = data.hourly.relative_humidity_2m[index]
+
+  //precipitation - opady
+  let precipitation = data.hourly.precipitation[index]
+
   currentWeather.innerHTML = `
   <p id="currentCity">${cityName}</p>
   <p id="currentTemp">${currentTemp}</p>
@@ -111,6 +116,10 @@ async function showWeather(cityName, data){
     <p id="pressureValue">${pressure}</p>
     <p>hPa</p>
   `;
+
+  humiditySectionData.innerHTML = `
+  <p id="humidityValue">${humidity}%</p>
+  `
 }
 
 function formatDate(dateStr, index) {
@@ -124,8 +133,6 @@ function formatDate(dateStr, index) {
   return `${day}.${month}`;
 }
 
-
-
 async function showForecast(data) {
   forecastData.innerHTML = "";
   for (let i = 0; i < 7; i++) {
@@ -134,6 +141,7 @@ async function showForecast(data) {
     const tempMax = Math.round(data.daily.temperature_2m_max[i]);
     const code = data.daily.weathercode[i];
     const iconPath = `./img/icons/${code}.png`;
+    console.log(code, dateText)
 
     forecastData.innerHTML += `
       <div class="forecastItem">
@@ -146,12 +154,37 @@ async function showForecast(data) {
   }
 }
 
-function setBackground() {
-  const time = new Date();
-  const hour = time.getHours();
+function setBackground(data) {
+  const time = new Date(data.current_weather.time).getTime();
+  const sunrise = new Date(data.daily.sunrise[0]).getTime();
+  const sunset = new Date(data.daily.sunset[0]).getTime();
+  const sunsetStart = sunset - 60 * 60 * 1000;
+  const sunsetEnd = sunset + 60 * 60 * 1000;
 
-  if(hour <= 6 && hour >= 22) {
-    document.body.style.backgroundImage = `url("../img/night.jpg");`
+  document.body.className = "";
+  removeStars();
+  removeClouds();
+
+  if (time <= sunrise || time >= sunsetEnd) {
+    document.body.classList.add("night");
+    createStars();
+  } else if (time >= sunsetStart && time < sunset) {
+    document.body.classList.add("sunsetStart");
+  } else if (time >= sunset && time < sunsetEnd) {
+    document.body.classList.add("sunsetEnd");
+  }
+
+  // Pogoda i chmury
+  const weatherCode = data.current_weather.weathercode;
+  if ([3, 51, 53, 55, 61, 63, 65].includes(weatherCode)) {
+    document.body.classList.add("clouds");
+    createClouds(50);
+  } else if (weatherCode == 2) {
+    createClouds(30);
+  } else if (weatherCode == 1) {
+    createClouds(5);
+  } else {
+    removeClouds();
   }
 }
 
@@ -165,14 +198,16 @@ function resetSections() {
 async function loadWeather(){
   try {
     const location = await getCurrentLocation()
+    console.log("Lokalizacja OK:", location)
     const data = await fetchWeatherData(location.lat, location.lon)
+    console.log("Pobrano dane pogodowe:", data)
     const city = await getCityName(location.lat, location.lon)
     showWeather(city, data)
     showForecast(data)
-    setBackground()
+    setBackground(data)
   }
   catch(err){
-    console.log(err)
+    console.log("Błąd w loadWeather:", err)
   }
 }
 
@@ -187,11 +222,16 @@ form.addEventListener("submit", async function(e){
 
   const location = await getLocation(city)
 
-  fetchWeatherData(location.lat, location.lon)
-
   const data = await fetchWeatherData(location.lat, location.lon);
   showWeather(location.name, data)
   showForecast(data)
+  setBackground(data)
 })
 
-addEventListener("DOMContentLoaded", loadWeather)
+document.addEventListener("DOMContentLoaded", async () => {
+  try {
+    await loadWeather();
+  } catch (err) {
+    console.log("Nie udało się załadować pogody przy starcie:", err);
+  }
+});

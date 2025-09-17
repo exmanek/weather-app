@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Weather Online App</title>
+    <title>Weather App v1.1</title>
     <!-- css -->
      <link rel="stylesheet" href="css/style.css">
      <!-- font -->
@@ -29,14 +29,25 @@
             <hr>
             <div class="forecastData" id="forecastData"></div>
         </div>
-        <div class="windSection window halfWindow" id="windSection">
-            <h2>Wiatr</h2>
-            <div class="windSectionData windowData" id="windSectionData"></div>
+        <div class="wrapper">
+            <div class="windSection window halfWindow" id="windSection">
+                <h2>Wiatr</h2>
+                <div class="windSectionData windowData" id="windSectionData"></div>
+            </div>
+            <div class="pressureSection window halfWindow" id="pressureSection">
+                <h2>Ciśnienie</h2>
+                <div class="pressureSectionData windowData" id="pressureSectionData"></div>
+            </div>
+            <div class="humiditySection window halfWindow" id="humiditySection">
+                <h2>Wilgotność</h2>
+                <div class="humiditySectionData windowData" id="humiditySectionData"></div>
+            </div>
+            <div class="precipitationSection window halfWindow" id="precipitationSection">
+                <h2>Opady</h2>
+                <div class="precipitationSectionData windowData" id="precipitationSectionData"></div>
+            </div>
         </div>
-        <div class="pressureSection window halfWindow" id="pressureSection">
-            <h2>Ciśnienie</h2>
-            <div class="pressureSectionData windowData" id="pressureSectionData"></div>
-        </div>
+
     </main>
     <script type="module" src="./js/app.js"></script>
 </body>

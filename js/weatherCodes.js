@@ -1,6 +1,6 @@
   const weatherCodes = {
     0: "Bezchmurnie",
-    1: "Przeważnie bezchmurnie",
+    1: "Głównie słońce",
     2: "Częściowe zachmurzenie",
     3: "Pochmurno",
     45: "Mgła",

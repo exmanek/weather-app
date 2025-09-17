@@ -4,27 +4,70 @@
     box-sizing: border-box;
 }
 
-body{
-    font-family: "Open Sans", sans-serif;
-    position: relative;
-    background-image: url("../img/scattered_clouds.jpg");
-    text-align: center;
-    color: white;
-    text-shadow: 0px 0px 10px rgba($color: #141414, $alpha: 1);
-    background-size: cover;
-    background-attachment: fixed;
-    background-color: rgb(98, 171, 254);
+body {
+  margin: 0;
+  font-family: "Open Sans", sans-serif;
+  text-align: center;
+  color: white;
+  text-shadow: 0px 0px 10px rgba(20, 20, 20, 1);
+  min-height: 100vh;
+  position: relative;
 }
 
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(0deg,rgb(141, 211, 255) 0%, rgb(8, 104, 199) 100%);
+  z-index: -10;
+  transition: background 1s ease;
+}
+
+body.clouds::before {
+    background: linear-gradient(0deg, #d7dde8, #757f9a);
+}
+
+body.night::before {
+    background: linear-gradient(0deg, #1c294e, #00091a);
+}
+
+body.night .cloud{
+    filter: brightness(20%);
+}
+@keyframes twinkle {
+  0% { opacity: 0.2; }
+  50% { opacity: 0.8; }
+  100% { opacity: 0.2; }
+}
+
+body.sunsetStart::before {
+    // background: linear-gradient(0deg, #ff8834, rgb(8, 104, 199));
+    background: linear-gradient(0deg,rgb(202, 174, 154) 0%, rgb(69, 126, 187) 80%, rgb(61, 113, 169) 100%);
+}
+
+body.sunsetEnd::before {
+    background: linear-gradient(0deg, #504561, #1c294e);
+}
+
+body.sunsetEnd .cloud {
+    filter: brightness(50%);
+}
 
 header {
     padding: 20px;
     padding-top: 50px;
     color: white;
     text-align: center;
+    transition: .3s;
+    input {
+        width: 217px;
+    }
 }
 
-main {  
+main {
     
     .currentWeather {
         #currentTemp{
@@ -62,20 +105,22 @@ main {
 .window{
     min-width: 300px;
     display: table;
-    margin: 10px auto;
-    border-radius: 18px;
-    padding: 20px 20px;
+    border-radius: 14px;
+    padding: 10px 10px;
     background-color: rgba($color: #2d3047, $alpha: 0.2);
-    backdrop-filter: blur(20px); 
+    backdrop-filter: blur(20px);
+    border-right: 1px solid rgba(255,255,255, 0.1);
+    border-bottom: 1px solid rgba(255,255,255, 0.1);
+    z-index: 10;
 
     h2 {
         font-weight: lighter;
-        font-size: 12px;
+        font-size: 11px;
         text-transform: uppercase;
         letter-spacing: 1.1px;
         color: rgb(232, 235, 247);
         position: relative;
-        top: -10px;
+        margin: 2px;
         text-align: left;
     }
 
@@ -86,18 +131,31 @@ main {
     }
 }
 
+.wrapper{
+    width: 300px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 2 kolumny */
+    gap: 10px;
+}
+
 .halfWindow{
     min-width: 140px;
     min-height: 140px;
     display: inline-block;
-    margin: 5px;
     .windowData{
         position: relative;
         top: 12px;
     }
 }
 
+#windSpeed, #pressureValue, #humidityValue{
+    font-weight: bold;
+    font-size: 28px;
+}
+
 .forecast {
+    margin: 10px auto;
     .forecastItem {
         display: flex;
         gap: 10px;
@@ -109,7 +167,6 @@ main {
         }
         img{
             position: relative;
-            width: 24px;
             height: 24px;
         }
     }
@@ -118,12 +175,6 @@ main {
         margin: 0px;
     }
 }
-
-#windSpeed, #pressureValue {
-    font-weight: bold;
-    font-size: 28px;
-}
-
 
 
 .selectCity{
@@ -135,6 +186,54 @@ main {
         color: white;
         background-color: rgba($color: #58586c, $alpha: 0.5);
         backdrop-filter: blur(20px);
+
+        &::placeholder {
+            color: rgb(199, 199, 199);
+        }
     }
 
+}
+
+.stars{
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: -2;
+}
+
+
+@keyframes moveClouds {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(120vw);
+  }
+}
+
+.clouds-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -3;
+}
+
+.cloud {
+  position: absolute;
+  opacity: 0.85;
+  animation: moveClouds var(--speed) linear forwards;
+  z-index: -2;
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+.cloud.spawn {
+  opacity: 0;
+  transform: scale(0.8);
 }
